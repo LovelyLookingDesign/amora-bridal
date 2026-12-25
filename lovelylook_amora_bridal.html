@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#FBF8F5" />
+  <title>LovelyLook — AMORA BRIDAL | Свадебный салон авторских платьев</title>
+
+  <!-- Google Fonts: Playfair Display, Pinyon Script, Great Vibes (кириллица) и Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2E2E2E',
+            taupe: '#6E6353',
+            sagegray: '#8A887E',
+            dustyrose: '#BFAFA5',
+            pearl: '#FBF8F5',
+            silk: '#F4ECE4',
+            alabaster: '#D1D0CB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Pinyon Script"', '"Great Vibes"', 'cursive'],
+            cyrscript: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СТИЛИ COQUETTE EDITORIAL LUXURY
+    ===================================================================== */
+    :root {
+      color-scheme: only light;
+      --c-espresso: #2E2E2E;
+      --c-taupe: #6E6353;
+      --c-sage: #8A887E;
+      --c-rose: #BFAFA5;
+      --c-pearl: #FBF8F5;
+      --c-silk: #F4ECE4;
+      --c-alabaster: #D1D0CB;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--c-pearl);
+      color: var(--c-espresso);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--c-pearl);
+      color: var(--c-espresso);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Тончайшая шелковисто-перламутровая текстура фона */
+    .bg-silk-editorial {
+      background-color: #FBF8F5;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 236, 228, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 88% 30%, rgba(191, 175, 165, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 82%, rgba(244, 236, 228, 0.75) 0%, transparent 50%);
+    }
+
+    .bg-pearl-sheen {
+      background: linear-gradient(135deg, #FBF8F5 0%, #F4ECE4 55%, #FBF8F5 100%);
+    }
+
+    /* =====================================================================
+       КАСТОМНЫЙ КУРСОР-ЖЕМЧУЖИНА (ТОЛЬКО ДЛЯ DESKTOP)
+    ===================================================================== */
+    @media (hover: hover) and (pointer: fine) {
+      .pearl-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F4ECE4 45%, #BFAFA5 100%);
+        box-shadow: 0 0 8px rgba(110, 99, 83, 0.45);
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+      }
+
+      .pearl-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid rgba(110, 99, 83, 0.35);
+        background: rgba(244, 236, 228, 0.12);
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 0.3s ease,
+                    background-color 0.3s ease;
+      }
+
+      body.cursor-hover .pearl-cursor-ring {
+        width: 48px;
+        height: 48px;
+        border-color: rgba(110, 99, 83, 0.65);
+        background: rgba(191, 175, 165, 0.14);
+      }
+
+      body.cursor-hover .pearl-cursor-dot {
+        width: 5px;
+        height: 5px;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .pearl-cursor-dot,
+      .pearl-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* =====================================================================
+       КИНЕМАТОГРАФИЧНЫЕ 2D-АНИМАЦИИ (REVEAL, IMAGE REVEAL, HOVER)
+    ===================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      filter: blur(5px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Эффект проявления фото из полупрозрачной дымки */
+    .img-reveal-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: #F4ECE4;
+    }
+
+    .img-reveal-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(251, 248, 245, 0.65), rgba(244, 236, 228, 0.85));
+      opacity: 1;
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .img-reveal-wrap.is-visible::after {
+      opacity: 0;
+    }
+
+    .img-reveal-wrap img {
+      transform: scale(1.06);
+      filter: blur(3px);
+      transition:
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.05s ease;
+    }
+
+    .img-reveal-wrap.is-visible img {
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .img-reveal-wrap.is-visible:hover img {
+      transform: scale(1.035) translateY(-2px);
+    }
+
+    /* Тонкое подчеркивание ссылок, разворачивающееся из центра */
+    .nav-link-editorial {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 3px;
+    }
+
+    .nav-link-editorial::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--c-taupe);
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link-editorial:hover::after,
+    .nav-link-editorial.active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* Кнопки с нежным переходом из пудрового в теплый тауп и перламутровым свечением */
+    .btn-coquette-primary {
+      background-color: #6E6353;
+      color: #FBF8F5;
+      border: 1px solid #6E6353;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-coquette-primary:hover {
+      background-color: #2E2E2E;
+      border-color: #2E2E2E;
+      box-shadow: 0 12px 30px -8px rgba(110, 99, 83, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-coquette-soft {
+      background-color: #F4ECE4;
+      color: #2E2E2E;
+      border: 1px solid #BFAFA5;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-coquette-soft:hover {
+      background-color: #6E6353;
+      color: #FBF8F5;
+      border-color: #6E6353;
+      box-shadow: 0 10px 26px -6px rgba(191, 175, 165, 0.65);
+    }
+
+    /* Кросс-фейд для фильтров каталога и шагов теста */
+    .crossfade-grid {
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .crossfade-grid.is-fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Взлет искорки к счетчику в шапке */
+    .flying-sparkle {
+      position: fixed;
+      z-index: 9990;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 15%, #F4ECE4 55%, #BFAFA5 100%);
+      box-shadow: 0 0 14px 3px rgba(191, 175, 165, 0.85);
+      transition:
+        left 0.72s cubic-bezier(0.25, 0.85, 0.35, 1),
+        top 0.72s cubic-bezier(0.12, 0.7, 0.25, 1),
+        transform 0.72s ease,
+        opacity 0.72s ease;
+    }
+
+    @keyframes counterPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); background-color: #6E6353; color: #FBF8F5; }
+      100% { transform: scale(1); }
+    }
+
+    .counter-pulse {
+      animation: counterPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Выдвижная панель примерки (Drawer) */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.is-open {
+      transform: translateX(0);
+    }
+
+    /* Мобильное меню */
+    .mobile-nav-panel {
+      transform: translateX(-100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-nav-panel.is-open {
+      transform: translateX(0);
+    }
+
+    /* Параллакс-элементы */
+    .parallax-ribbon {
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+  </style>
+</head>
+<body class="bg-silk-editorial text-espresso selection:bg-dustyrose/35 selection:text-espresso">
+
+  <!-- Кастомный курсор-жемчужина -->
+  <div class="pearl-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="pearl-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Деликатные фоновые 2D SVG-ленты с легким параллаксом -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg
+      class="parallax-ribbon absolute -top-10 -right-16 w-[340px] sm:w-[460px] text-dustyrose/25"
+      data-speed="0.06"
+      viewBox="0 0 400 400"
+      fill="none"
+    >
+      <path d="M40 120 C120 40, 260 40, 340 130 C390 190, 350 280, 250 260 C160 240, 170 150, 230 165 C280 178, 260 250, 170 320 C120 360, 70 365, 20 350" stroke="currentColor" stroke-width="1" />
+      <circle cx="230" cy="165" r="3" fill="#F4ECE4" stroke="currentColor" stroke-width="1" />
+      <circle cx="340" cy="130" r="2.5" fill="#F4ECE4" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <svg
+      class="parallax-ribbon absolute top-[58%] -left-20 w-[300px] sm:w-[420px] text-sagegray/20"
+      data-speed="-0.05"
+      viewBox="0 0 400 400"
+      fill="none"
+    >
+      <path d="M20 70 C110 140, 140 260, 240 240 C310 225, 310 140, 235 150 C165 160, 180 280, 310 340" stroke="currentColor" stroke-width="1" />
+      <circle cx="235" cy="150" r="3" fill="#FBF8F5" stroke="currentColor" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- Деликатная верхняя полоса-дисклеймер (Демо-концепт) -->
+  <div class="relative z-50 bg-espresso text-pearl border-b border-taupe/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] tracking-[0.2em] uppercase text-center sm:text-left">
+      <span class="text-silk/90">
+        ✦ Демо-концепт сайта · Создано для портфолио
+      </span>
+      <span class="text-dustyrose font-medium">
+        Design by LovelyLooking
+      </span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. ШАПКА (STICKY, ПОЛУПРОЗРАЧНАЯ, BACKDROP-BLUR)
+  ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-pearl/80 backdrop-blur-md border-b border-dustyrose/40 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <!-- Мобильное бургер-меню -->
+      <button
+        id="mobileMenuBtn"
+        aria-label="Открыть меню"
+        class="lg:hidden w-10 h-10 rounded-full border border-dustyrose/60 flex items-center justify-center text-espresso hover:bg-silk transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+      </button>
+
+      <!-- Логотип AMORA BRIDAL с каллиграфическим вензелем и подписью LovelyLook -->
+      <a href="#hero" class="group flex items-center gap-3 select-none">
+        <!-- Изящный 2D-вензель с бантиком -->
+        <div class="hidden sm:flex w-10 h-10 rounded-full border border-dustyrose/70 bg-silk/70 items-center justify-center relative">
+          <span class="font-script text-2xl text-taupe leading-none pt-0.5">A</span>
+          <svg class="w-4 h-3 absolute -top-1.5 text-taupe" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.1">
+            <path d="M12 7 C9 3, 4 3, 5 7 C6 10, 10 8, 12 7 Z" />
+            <path d="M12 7 C15 3, 20 3, 19 7 C18 10, 14 8, 12 7 Z" />
+            <path d="M12 7 L9 12 M12 7 L15 12" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl tracking-[0.22em] text-espresso font-medium">
+            AMORA BRIDAL
+          </span>
+          <span class="text-[9px] uppercase tracking-[0.34em] text-sagegray mt-1">
+            by LovelyLook
+          </span>
+        </div>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.18em] text-espresso/85 font-normal">
+        <a href="#collection" class="nav-link-editorial hover:text-taupe transition-colors">Коллекция</a>
+        <span class="text-dustyrose text-[10px]">•</span>
+        <a href="#silhouette-guide" class="nav-link-editorial hover:text-taupe transition-colors">Примерка</a>
+        <span class="text-dustyrose text-[10px]">•</span>
+        <a href="#about" class="nav-link-editorial hover:text-taupe transition-colors">О салоне</a>
+        <span class="text-dustyrose text-[10px]">•</span>
+        <a href="#brides" class="nav-link-editorial hover:text-taupe transition-colors">Невесты Amora</a>
+        <span class="text-dustyrose text-[10px]">•</span>
+        <a href="#contacts" class="nav-link-editorial hover:text-taupe transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Кнопка «Избранное для примерки (0)» -->
+      <button
+        id="openFittingBtn"
+        class="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border border-dustyrose/80 bg-silk/65 hover:bg-taupe hover:border-taupe hover:text-pearl text-espresso text-[10px] sm:text-[11px] uppercase tracking-[0.15em] transition-all duration-300 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-taupe group-hover:text-pearl transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.4 6.2 4.5 8.7 4.5C10.3 4.5 11.4 5.4 12 6.5C12.6 5.4 13.7 4.5 15.3 4.5C17.8 4.5 20 6.4 20 9.2C20 15.2 12 20.5 12 20.5Z" />
+        </svg>
+        <span class="hidden sm:inline">Избранное для примерки</span>
+        <span
+          id="headerFittingCount"
+          class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-pearl border border-dustyrose/70 text-espresso text-[10px] font-medium transition-colors"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное выдвижное меню -->
+  <div id="mobileNavBackdrop" class="drawer-backdrop fixed inset-0 bg-espresso/30 backdrop-blur-xs z-50 lg:hidden"></div>
+  <aside id="mobileNavPanel" class="mobile-nav-panel fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-pearl z-50 border-r border-dustyrose/50 p-7 flex flex-col justify-between lg:hidden">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-dustyrose/40">
+        <div>
+          <p class="font-serif text-lg tracking-[0.2em] text-espresso">AMORA BRIDAL</p>
+          <p class="text-[9px] uppercase tracking-[0.3em] text-sagegray mt-1">by LovelyLook</p>
+        </div>
+        <button id="closeMobileMenuBtn" aria-label="Закрыть меню" class="w-9 h-9 rounded-full border border-dustyrose/60 flex items-center justify-center text-espresso cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-5 mt-8">
+        <a href="#collection" class="mobile-nav-link font-serif italic text-2xl text-espresso hover:text-taupe">Коллекция</a>
+        <a href="#silhouette-guide" class="mobile-nav-link font-serif italic text-2xl text-espresso hover:text-taupe">Примерка и гид</a>
+        <a href="#about" class="mobile-nav-link font-serif italic text-2xl text-espresso hover:text-taupe">О салоне</a>
+        <a href="#brides" class="mobile-nav-link font-serif italic text-2xl text-espresso hover:text-taupe">Невесты Amora</a>
+        <a href="#contacts" class="mobile-nav-link font-serif italic text-2xl text-espresso hover:text-taupe">Контакты</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-dustyrose/40 space-y-3">
+      <button id="mobileOpenFittingBtn" class="w-full py-3.5 rounded-full btn-coquette-primary text-[11px] uppercase tracking-[0.18em] cursor-pointer">
+        Записаться на примерку
+      </button>
+      <p class="text-center text-[10px] uppercase tracking-[0.25em] text-sagegray">By appointment only</p>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       2. ГЛАВНЫЙ ЭКРАН (HERO SECTION)
+  ======================================================================= -->
+  <section id="hero" class="relative z-10 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Левая колонка: Типографика и CTA -->
+        <div class="lg:col-span-6 space-y-6 lg:pr-6 reveal">
+          <!-- Изящная подпись с 2D-бантиком -->
+          <div class="inline-flex items-center gap-3">
+            <svg class="w-6 h-4 text-taupe" viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.1">
+              <path d="M16 9 C11 2, 3 3, 5 9 C7 14, 13 11, 16 9 Z" />
+              <path d="M16 9 C21 2, 29 3, 27 9 C25 14, 19 11, 16 9 Z" />
+              <path d="M16 9 C14 13, 12 15, 10 17 M16 9 C18 13, 20 15, 22 17" />
+            </svg>
+            <span class="font-script text-3xl sm:text-4xl text-taupe leading-none">
+              Amora Collection
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[62px] leading-[1.09] text-espresso font-normal tracking-tight">
+            Платье, <span class="italic text-taupe">созданное</span>
+            <br />
+            для вашей любви
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-taupe leading-relaxed max-w-md font-light">
+            Камерный свадебный салон авторских платьев <strong class="font-medium text-espresso">LovelyLook</strong>.
+            Натуральный шёлк, невесомое французское кружево и безупречная посадка по вашим меркам.
+          </p>
+
+          <!-- Кнопки действий -->
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <a
+              href="#collection"
+              class="group btn-coquette-primary inline-flex items-center gap-3 px-7 py-4 rounded-full text-[11px] uppercase tracking-[0.2em] font-medium"
+            >
+              <span>Смотреть коллекцию</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+
+            <button
+              id="heroBookBtn"
+              class="btn-coquette-soft inline-flex items-center gap-2 px-7 py-4 rounded-full text-[11px] uppercase tracking-[0.2em] font-medium cursor-pointer"
+            >
+              <span>Записаться в салон</span>
+            </button>
+          </div>
+
+          <!-- Деликатная журнальная строка фактов -->
+          <div class="pt-6 border-t border-dustyrose/45 flex flex-wrap items-center gap-x-8 gap-y-3 text-[11px] uppercase tracking-[0.16em] text-sagegray">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-dustyrose"></span>
+              <span>Закрытые примерки</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-dustyrose"></span>
+              <span>Итальянский шёлк и микадо</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-dustyrose"></span>
+              <span>Ателье при салоне</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Вертикальное журнальное фото невесты -->
+        <div class="lg:col-span-6 relative reveal" style="transition-delay: 120ms;">
+          <div class="relative max-w-md mx-auto lg:ml-auto lg:mr-0">
+            <!-- Тонкая смещенная декоративная рамка 1px -->
+            <div class="hidden sm:block absolute -top-4 -left-4 right-5 bottom-5 border border-dustyrose/70 rounded-t-[200px] pointer-events-none"></div>
+
+            <!-- Арочная журнальная карточка с фото невесты -->
+            <div class="img-reveal-wrap reveal rounded-t-[200px] rounded-b-sm border border-alabaster shadow-[0_28px_60px_-24px_rgba(46,46,46,0.18)] aspect-[3/4] relative">
+              <img
+                src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85"
+                alt="Невеста в авторском свадебном платье с открытой спиной и шлейфом"
+                onerror="this.src='https://placehold.co/750x1000/F4ECE4/6E6353?text=Amora+Bridal'"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <!-- Мини-карточка «Жемчужная деталь» поверх нижнего угла -->
+            <div class="absolute -bottom-5 -left-3 sm:-left-10 bg-pearl/95 backdrop-blur-sm border border-dustyrose/60 px-5 py-4 shadow-[0_14px_30px_-10px_rgba(46,46,46,0.12)] max-w-[220px]">
+              <p class="font-script text-2xl text-taupe leading-none">LovelyLook</p>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-espresso mt-1.5 leading-relaxed">
+                Новая капсула 2026 · Шёлк &amp; Жемчуг
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Деликатный разделитель с 2D-бантиком -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="flex items-center gap-4 text-dustyrose">
+      <div class="h-[1px] flex-1 bg-dustyrose/45"></div>
+      <svg class="w-8 h-5 text-taupe/70" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M18 10 C12 2, 3 3, 5 10 C7 15, 14 12, 18 10 Z" />
+        <path d="M18 10 C24 2, 33 3, 31 10 C29 15, 22 12, 18 10 Z" />
+        <circle cx="18" cy="10" r="1.5" fill="#FBF8F5" />
+      </svg>
+      <div class="h-[1px] flex-1 bg-dustyrose/45"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       3. О САЛОНЕ & ЭСТЕТИКА (EDITORIAL BLOCK)
+  ======================================================================= -->
+  <section id="about" class="relative z-10 py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Асимметричный коллаж деталей: кружево, шелк, фата -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4 sm:gap-5 items-end">
+          <div class="col-span-7 reveal">
+            <div class="img-reveal-wrap reveal aspect-[4/5] border border-alabaster">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
+                alt="Детали свадебного платья и шелковых лент"
+                onerror="this.src='https://placehold.co/600x750/F4ECE4/6E6353?text=Silk+Details'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-sagegray mt-2.5">
+              01 · Французское кружево и ручная вышивка
+            </p>
+          </div>
+
+          <div class="col-span-5 space-y-4 reveal" style="transition-delay: 140ms;">
+            <div class="img-reveal-wrap reveal aspect-[3/4] border border-alabaster">
+              <img
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=650&q=85"
+                alt="Нежная фата и жемчужные детали"
+                onerror="this.src='https://placehold.co/450x600/F4ECE4/6E6353?text=Pearl+Veil'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-4 bg-silk/70 border border-dustyrose/50 text-center">
+              <span class="font-script text-2xl text-taupe block leading-none">Privé</span>
+              <span class="text-[9px] uppercase tracking-[0.22em] text-espresso/80 mt-1 block">
+                120 минут тишины
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Editorial-цитата и философия -->
+        <div class="lg:col-span-6 lg:pl-8 space-y-6 reveal" style="transition-delay: 160ms;">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-sagegray">
+            Философия салона LovelyLook
+          </p>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.2] text-espresso font-normal">
+            «Только вы, стилист и бокал просекко. <span class="italic text-taupe">Весь салон закрывается</span> под вашу примерку»
+          </h2>
+
+          <div class="w-14 h-[1px] bg-taupe/60"></div>
+
+          <p class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light">
+            Мы отказались от суеты больших примерочных. В нашем светлом пространстве с высокими потолками, винтажными зеркалами и ароматом белых пионов выбор платья превращается в нежный ритуал, который хочется запомнить навсегда.
+          </p>
+
+          <p class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light">
+            Каждая модель коллекции <em class="font-serif italic text-espresso text-base">Amora Bridal</em> отшивается ограниченным тиражом из натурального шёлка, матового микадо и невесомой органзы, а затем бережно дорабатывается мастерами нашего ателье.
+          </p>
+
+          <div class="pt-2 flex items-center gap-6">
+            <div>
+              <p class="font-serif text-3xl text-espresso">100%</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-sagegray mt-1">Приватный формат</p>
+            </div>
+            <div class="w-[1px] h-10 bg-dustyrose/60"></div>
+            <div>
+              <p class="font-serif text-3xl text-espresso">6–8 нед.</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-sagegray mt-1">Индивидуальный пошив</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       4. ИНТЕРАКТИВНЫЙ ГИД «НАЙДИТЕ СВОЙ СИЛУЭТ» (3 ШАГА)
+  ======================================================================= -->
+  <section id="silhouette-guide" class="relative z-10 py-20 lg:py-24 bg-pearl-sheen border-y border-dustyrose/45">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="font-script text-3xl sm:text-4xl text-taupe block">Personal Stylist</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso mt-1 font-normal">
+          Найдите свой <span class="italic text-taupe">идеальный силуэт</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-taupe mt-3 font-light">
+          Ответьте на 3 деликатных вопроса — мы подберём два платья из коллекции Amora, которые раскроют настроение вашей свадьбы.
+        </p>
+      </div>
+
+      <!-- Контейнер интерактивного теста -->
+      <div class="bg-pearl border border-dustyrose/60 p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-24px_rgba(46,46,46,0.12)] reveal">
+        <!-- Прогресс-бар шагов -->
+        <div class="flex items-center justify-between gap-2 pb-7 mb-8 border-b border-dustyrose/40 text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
+          <div id="quizStepBadge1" class="flex items-center gap-2 text-espresso font-medium transition-colors">
+            <span class="w-6 h-6 rounded-full border border-taupe bg-taupe text-pearl flex items-center justify-center text-[10px]">1</span>
+            <span class="hidden sm:inline">Силуэт</span>
+          </div>
+          <div class="h-[1px] flex-1 bg-dustyrose/45"></div>
+          <div id="quizStepBadge2" class="flex items-center gap-2 text-sagegray transition-colors">
+            <span class="w-6 h-6 rounded-full border border-dustyrose flex items-center justify-center text-[10px]">2</span>
+            <span class="hidden sm:inline">Атмосфера</span>
+          </div>
+          <div class="h-[1px] flex-1 bg-dustyrose/45"></div>
+          <div id="quizStepBadge3" class="flex items-center gap-2 text-sagegray transition-colors">
+            <span class="w-6 h-6 rounded-full border border-dustyrose flex items-center justify-center text-[10px]">3</span>
+            <span class="hidden sm:inline">Материал</span>
+          </div>
+          <div class="h-[1px] flex-1 bg-dustyrose/45"></div>
+          <div id="quizStepBadge4" class="flex items-center gap-2 text-sagegray transition-colors">
+            <span class="w-6 h-6 rounded-full border border-dustyrose flex items-center justify-center text-[10px]">✦</span>
+            <span class="hidden sm:inline">Подборка</span>
+          </div>
+        </div>
+
+        <!-- Динамическое тело теста (кросс-фейд) -->
+        <div id="quizContainer" class="crossfade-grid min-h-[260px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       5. КАТАЛОГ ПЛАТЬЕВ (CURATED COLLECTION)
+  ======================================================================= -->
+  <section id="collection" class="relative z-10 py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Заголовок и фильтры -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+        <div>
+          <span class="font-script text-3xl sm:text-4xl text-taupe block">Curated Collection</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-espresso mt-1 font-normal">
+            Коллекция <span class="italic text-taupe">Amora</span>
+          </h2>
+        </div>
+
+        <!-- Фильтры категорий -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3" id="catalogFilters">
+          <button
+            data-filter="all"
+            class="filter-btn active px-4 py-2 rounded-full border border-taupe bg-taupe text-pearl text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer"
+          >
+            Все
+          </button>
+          <button
+            data-filter="silk"
+            class="filter-btn px-4 py-2 rounded-full border border-dustyrose/70 bg-transparent text-espresso hover:border-taupe text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer"
+          >
+            Шёлк и Минимализм
+          </button>
+          <button
+            data-filter="lace"
+            class="filter-btn px-4 py-2 rounded-full border border-dustyrose/70 bg-transparent text-espresso hover:border-taupe text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer"
+          >
+            Романтичное кружево
+          </button>
+          <button
+            data-filter="light"
+            class="filter-btn px-4 py-2 rounded-full border border-dustyrose/70 bg-transparent text-espresso hover:border-taupe text-[11px] uppercase tracking-[0.16em] transition-all cursor-pointer"
+          >
+            Лёгкие силуэты
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка 6 карточек платьев -->
+      <div id="dressGrid" class="crossfade-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       6. НЕВЕСТЫ AMORA (ЖУРНАЛЬНАЯ ГАЛЕРЕЯ ИСТОРИЙ)
+  ======================================================================= -->
+  <section id="brides" class="relative z-10 py-20 lg:py-24 bg-silk/55 border-t border-dustyrose/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <span class="font-script text-3xl sm:text-4xl text-taupe block">Real Brides</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso mt-1 font-normal">
+          Невесты <span class="italic text-taupe">Amora</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-taupe mt-3 font-light">
+          Тёплые воспоминания и живые кадры невест, выбравших своё платье в салоне LovelyLook.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- История 1 -->
+        <article class="bg-pearl border border-dustyrose/50 p-5 reveal">
+          <div class="img-reveal-wrap reveal aspect-[4/5] mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=85"
+              alt="Невеста в платье Amora"
+              onerror="this.src='https://placehold.co/560x700/F4ECE4/6E6353?text=Bride+Story'"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-lg text-espresso leading-snug">
+            «С первой минуты в салоне исчезло всё волнение. Платье Amora село так, будто его создавали именно для меня».
+          </p>
+          <div class="mt-4 pt-3 border-t border-dustyrose/35 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-sagegray">
+            <span>Алина · Платье Amora</span>
+            <span>Санкт-Петербург</span>
+          </div>
+        </article>
+
+        <!-- История 2 -->
+        <article class="bg-pearl border border-dustyrose/50 p-5 md:translate-y-6 reveal" style="transition-delay: 100ms;">
+          <div class="img-reveal-wrap reveal aspect-[4/5] mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
+              alt="Невеста в платье Odette"
+              onerror="this.src='https://placehold.co/560x700/F4ECE4/6E6353?text=Bride+Story'"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-lg text-espresso leading-snug">
+            «Шёлк переливался на закате, а лёгкий шлейф был совершенно невесомым во время нашего первого танца».
+          </p>
+          <div class="mt-4 pt-3 border-t border-dustyrose/35 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-sagegray">
+            <span>София · Платье Odette</span>
+            <span>Москва</span>
+          </div>
+        </article>
+
+        <!-- История 3 -->
+        <article class="bg-pearl border border-dustyrose/50 p-5 reveal" style="transition-delay: 180ms;">
+          <div class="img-reveal-wrap reveal aspect-[4/5] mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=85"
+              alt="Невеста в платье Genevieve"
+              onerror="this.src='https://placehold.co/560x700/F4ECE4/6E6353?text=Bride+Story'"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-lg text-espresso leading-snug">
+            «Закрытая примерка с мамой и бокалом просекко стала одним из самых тёплых дней подготовки к свадьбе».
+          </p>
+          <div class="mt-4 pt-3 border-t border-dustyrose/35 flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-sagegray">
+            <span>Валерия · Платье Genevieve</span>
+            <span>Сочи</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       7. ФУТЕР (КОНТАКТЫ + BY APPOINTMENT ONLY)
+  ======================================================================= -->
+  <footer id="contacts" class="relative z-10 bg-pearl border-t border-dustyrose/50 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-dustyrose/40 items-start">
+        <!-- Бренд -->
+        <div class="md:col-span-4 space-y-4">
+          <div>
+            <p class="font-serif text-2xl tracking-[0.22em] text-espresso">AMORA BRIDAL</p>
+            <p class="text-[10px] uppercase tracking-[0.32em] text-sagegray mt-1">Свадебный салон LovelyLook</p>
+          </div>
+          <p class="text-xs text-taupe leading-relaxed max-w-xs font-light">
+            Авторские свадебные платья в эстетике современной романтики. Бережный индивидуальный подбор и закрытые примерки.
+          </p>
+          <!-- Тонкая рамка By appointment only -->
+          <div class="inline-block border border-taupe/55 px-4 py-2 mt-2">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-taupe font-medium">
+              By appointment only
+            </span>
+          </div>
+        </div>
+
+        <!-- Адрес и время работы -->
+        <div class="md:col-span-4 space-y-3 text-xs text-taupe">
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-espresso font-medium mb-3">
+            Адрес и часы работы
+          </h3>
+          <p class="leading-relaxed">
+            г. Москва, ул. Малая Бронная, д. 24, стр. 2<br />
+            Вход со стороны тихого дворика, 2 этаж
+          </p>
+          <p>Ежедневно с 11:00 до 21:00 — строго по предварительной записи</p>
+          <p class="pt-1 text-espresso font-medium">+7 (495) 842-19-26</p>
+        </div>
+
+        <!-- Соцсети и быстрая запись -->
+        <div class="md:col-span-4 space-y-4">
+          <h3 class="text-[11px] uppercase tracking-[0.22em] text-espresso font-medium">
+            Связаться с нами
+          </h3>
+          <div class="flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.16em]">
+            <a
+              href="https://t.me"
+              target="_blank"
+              rel="noreferrer"
+              class="px-4 py-2 rounded-full border border-dustyrose/80 hover:border-taupe hover:bg-taupe hover:text-pearl text-espresso transition-all"
+            >
+              Telegram
+            </a>
+            <a
+              href="https://wa.me/74958421926"
+              target="_blank"
+              rel="noreferrer"
+              class="px-4 py-2 rounded-full border border-dustyrose/80 hover:border-taupe hover:bg-taupe hover:text-pearl text-espresso transition-all"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              class="px-4 py-2 rounded-full border border-dustyrose/80 hover:border-taupe hover:bg-taupe hover:text-pearl text-espresso transition-all"
+            >
+              Instagram
+            </a>
+          </div>
+          <button
+            id="footerBookBtn"
+            class="nav-link-editorial text-[11px] uppercase tracking-[0.2em] text-taupe hover:text-espresso pt-2 cursor-pointer"
+          >
+            Открыть панель записи на примерку →
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-sagegray">
+        <p>© 2026 LovelyLook · AMORA BRIDAL. Все права защищены.</p>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-taupe font-medium">
+          Design by LovelyLooking
+        </p>
+        <p class="font-script text-xl text-taupe">With love &amp; silk</p>
+      </div>
+
+      <!-- Дисклеймер о демонстрационном характере сайта -->
+      <div class="mt-6 pt-5 border-t border-dustyrose/35 text-center">
+        <p class="text-[11px] text-sagegray leading-relaxed max-w-2xl mx-auto font-light">
+          <span class="uppercase tracking-[0.18em] text-taupe font-medium">Дисклеймер:</span>
+          данный сайт является демонстрационным концептом для портфолио и не представляет действующий свадебный салон. Все цены, контакты и формы записи носят ознакомительный характер.
+          <span class="block sm:inline sm:ml-1 text-espresso font-medium">Design by LovelyLooking.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       6. ИНТЕРАКТИВНАЯ ПАНЕЛЬ «ВАША ПРИМЕРКА» (DRAWER СПРАВА)
+  ======================================================================= -->
+  <div id="fittingBackdrop" class="drawer-backdrop fixed inset-0 bg-espresso/35 backdrop-blur-xs z-50"></div>
+
+  <aside
+    id="fittingDrawer"
+    aria-label="Ваша примерка"
+    class="drawer-panel fixed top-0 right-0 bottom-0 w-full max-w-md bg-pearl z-50 border-l border-dustyrose/60 shadow-2xl flex flex-col"
+  >
+    <!-- Шапка панели -->
+    <div class="px-6 py-5 border-b border-dustyrose/45 flex items-center justify-between bg-silk/45">
+      <div>
+        <span class="font-script text-2xl text-taupe block leading-none">Private Fitting</span>
+        <h2 class="font-serif text-2xl text-espresso mt-0.5">Ваша примерка</h2>
+      </div>
+      <button
+        id="closeFittingBtn"
+        aria-label="Закрыть панель примерки"
+        class="w-9 h-9 rounded-full border border-dustyrose/70 hover:bg-taupe hover:text-pearl text-espresso flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Содержимое панели: список выбранных платьев + форма -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+      <!-- Список платьев -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-sagegray">
+            Выбранные модели
+          </p>
+          <span id="drawerCountLabel" class="text-[11px] text-taupe font-medium">0 платьев</span>
+        </div>
+
+        <div id="fittingList" class="space-y-3"></div>
+      </div>
+
+      <!-- Форма записи -->
+      <form id="fittingForm" class="pt-5 border-t border-dustyrose/45 space-y-4">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-sagegray">
+          Детали вашей закрытой примерки
+        </p>
+
+        <div>
+          <label for="brideName" class="block text-[11px] text-taupe mb-1.5">Ваше имя *</label>
+          <input
+            id="brideName"
+            type="text"
+            required
+            placeholder="Например, Анастасия"
+            class="w-full px-4 py-3 bg-white border border-dustyrose/60 focus:border-taupe focus:outline-none text-xs text-espresso placeholder:text-sagegray/60 transition-colors"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fittingDate" class="block text-[11px] text-taupe mb-1.5">Желаемая дата *</label>
+            <input
+              id="fittingDate"
+              type="date"
+              required
+              class="w-full px-4 py-3 bg-white border border-dustyrose/60 focus:border-taupe focus:outline-none text-xs text-espresso transition-colors"
+            />
+          </div>
+          <div>
+            <label for="bridePhone" class="block text-[11px] text-taupe mb-1.5">Телефон *</label>
+            <input
+              id="bridePhone"
+              type="tel"
+              required
+              placeholder="+7 (999) 000-00-00"
+              class="w-full px-4 py-3 bg-white border border-dustyrose/60 focus:border-taupe focus:outline-none text-xs text-espresso placeholder:text-sagegray/60 transition-colors"
+            />
+          </div>
+        </div>
+
+        <p id="formFeedback" class="hidden text-xs text-taupe bg-silk border border-dustyrose/60 p-3 leading-relaxed"></p>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-5 rounded-full btn-coquette-primary text-[11px] uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" />
+          </svg>
+          <span>Записаться через Telegram</span>
+        </button>
+
+        <!-- Блок готового сообщения после отправки -->
+        <div id="telegramReadyBox" class="hidden p-4 bg-silk/80 border border-dustyrose/70 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-espresso font-medium">
+            Заявка сформирована для Telegram
+          </p>
+          <pre id="telegramPreviewText" class="text-[11px] text-taupe whitespace-pre-wrap font-sans leading-relaxed bg-pearl p-3 border border-dustyrose/40"></pre>
+          <div class="flex flex-wrap gap-2">
+            <a
+              id="telegramDirectLink"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              class="flex-1 text-center py-2.5 px-4 rounded-full bg-taupe hover:bg-espresso text-pearl text-[10px] uppercase tracking-[0.16em] transition-colors"
+            >
+              Открыть Telegram →
+            </a>
+            <button
+              type="button"
+              id="copyMessageBtn"
+              class="py-2.5 px-4 rounded-full border border-taupe text-espresso hover:bg-pearl text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer"
+            >
+              Скопировать текст
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Нежное всплывающее уведомление (Toast) -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-espresso text-pearl text-[11px] uppercase tracking-[0.16em] shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  ></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: ДАННЫЕ, ТЕСТ, КАТАЛОГ, АНИМАЦИИ, ПАРАЛЛАКС И TELEGRAM
+  ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. КОЛЛЕКЦИЯ ПЛАТЬЕВ AMORA BRIDAL (6 АВТОРСКИХ МОДЕЛЕЙ)
+      // =====================================================================
+      const DRESSES = [
+        {
+          id: 'amora',
+          name: 'Amora',
+          category: 'silk',
+          categoryLabel: 'Шёлк и Минимализм',
+          silhouette: 'minimal',
+          material: 'silk',
+          atmosphere: ['intimate', 'sea'],
+          price: 'от 72 000 ₽',
+          subtitle: 'Струящийся шёлк-атлас, открытая спина с жемчужной нитью',
+          image: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=750&q=85',
+        },
+        {
+          id: 'genevieve',
+          name: 'Genevieve',
+          category: 'lace',
+          categoryLabel: 'Романтичное кружево',
+          silhouette: 'aline',
+          material: 'lace',
+          atmosphere: ['garden', 'classic'],
+          price: 'от 84 000 ₽',
+          subtitle: 'Корсет с французским кружевом шантильи и невесомой юбкой',
+          image: 'https://images.unsplash.com/photo-1596395819057-e37f55a8516b?auto=format&fit=crop&w=750&q=85',
+        },
+        {
+          id: 'odette',
+          name: 'Odette',
+          category: 'silk',
+          categoryLabel: 'Шёлк и Минимализм',
+          silhouette: 'ballgown',
+          material: 'mikado',
+          atmosphere: ['classic', 'garden'],
+          price: 'от 92 000 ₽',
+          subtitle: 'Архитектурное микадо, съёмный шелковый бант на талии',
+          image: 'https://images.unsplash.com/photo-1519657337289-077653f724ed?auto=format&fit=crop&w=750&q=85',
+        },
+        {
+          id: 'beatrice',
+          name: 'Beatrice',
+          category: 'lace',
+          categoryLabel: 'Романтичное кружево',
+          silhouette: 'mermaid',
+          material: 'lace',
+          atmosphere: ['classic', 'intimate'],
+          price: 'от 88 000 ₽',
+          subtitle: 'Утончённый силуэт «Сирена» с расшитым жемчугом шлейфом',
+          image: 'https://images.unsplash.com/photo-1546193430-c2d207739ed7?auto=format&fit=crop&w=750&q=85',
+        },
+        {
+          id: 'seraphina',
+          name: 'Seraphina',
+          category: 'light',
+          categoryLabel: 'Лёгкие силуэты',
+          silhouette: 'aline',
+          material: 'silk',
+          atmosphere: ['garden', 'sea'],
+          price: 'от 65 000 ₽',
+          subtitle: 'Воздушная шёлковая органза, спущенные рукава-буфы',
+          image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=750&q=85',
+        },
+        {
+          id: 'vivienne',
+          name: 'Vivienne',
+          category: 'light',
+          categoryLabel: 'Лёгкие силуэты',
+          silhouette: 'minimal',
+          material: 'mikado',
+          atmosphere: ['intimate', 'sea'],
+          price: 'от 69 000 ₽',
+          subtitle: 'Лаконичный вырез-каре, жемчужные пуговицы по спинке',
+          image: 'https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=750&q=85',
+        },
+      ];
+
+      // =====================================================================
+      // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+      // =====================================================================
+      let fittingIds = [];
+      let currentFilter = 'all';
+
+      // Состояние микро-теста (3 шага)
+      const quizState = {
+        step: 1,
+        silhouette: null,
+        atmosphere: null,
+        material: null,
+      };
+
+      const QUIZ_STEPS = {
+        1: {
+          title: 'Какой силуэт откликается вашему сердцу?',
+          key: 'silhouette',
+          options: [
+            { value: 'ballgown', label: 'Пышное', desc: 'Королевский объём, акцент на талии и торжественный шлейф' },
+            { value: 'mermaid', label: 'Сирена', desc: 'Чувственный изгиб, подчёркивающий женственность силуэта' },
+            { value: 'aline', label: 'А-силуэт', desc: 'Лёгкая романтика, воздушная юбка и абсолютный комфорт' },
+            { value: 'minimal', label: 'Минимализм', desc: 'Чистые линии, благородный шёлк и парижский шик' },
+          ],
+        },
+        2: {
+          title: 'Какой вы представляете атмосферу свадьбы?',
+          key: 'atmosphere',
+          options: [
+            { value: 'intimate', label: 'Камерный ужин', desc: 'Свечи, живая музыка и самые близкие люди рядом' },
+            { value: 'garden', label: 'Усадьба и сад', desc: 'Утренний свет, пионы, арка на природе и лёгкий ветер' },
+            { value: 'classic', label: 'Классический зал', desc: 'Высокие потолки, хрусталь и вневременная элегантность' },
+            { value: 'sea', label: 'Морское побережье', desc: 'Закат, шёпот волн и невесомые ткани в движении' },
+          ],
+        },
+        3: {
+          title: 'Какая фактура ткани вам ближе всего?',
+          key: 'material',
+          options: [
+            { value: 'silk', label: 'Натуральный шёлк', desc: 'Мягкое жемчужное сияние и невероятная тактильность' },
+            { value: 'lace', label: 'Французское кружево', desc: 'Тончайший цветочный узор и винтажная нежность' },
+            { value: 'mikado', label: 'Матовое микадо', desc: 'Держит безупречную форму и выглядит по-кутюрному дорого' },
+          ],
+        },
+      };
+
+      // DOM-ссылки
+      const dressGrid = document.getElementById('dressGrid');
+      const headerFittingCount = document.getElementById('headerFittingCount');
+      const drawerCountLabel = document.getElementById('drawerCountLabel');
+      const fittingList = document.getElementById('fittingList');
+      const fittingDrawer = document.getElementById('fittingDrawer');
+      const fittingBackdrop = document.getElementById('fittingBackdrop');
+      const openFittingBtn = document.getElementById('openFittingBtn');
+      const closeFittingBtn = document.getElementById('closeFittingBtn');
+      const toastEl = document.getElementById('toastNotification');
+
+      // =====================================================================
+      // 3. ТОСТ-УВЕДОМЛЕНИЕ И ПОЛЕТ ИСКОРКИ К ШАПКЕ
+      // =====================================================================
+      let toastTimer = null;
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function flySparkleToHeader(sourceEl) {
+        if (!sourceEl || !headerFittingCount) return;
+        const startRect = sourceEl.getBoundingClientRect();
+        const endRect = headerFittingCount.getBoundingClientRect();
+
+        const sparkle = document.createElement('span');
+        sparkle.className = 'flying-sparkle';
+        sparkle.style.left = `${startRect.left + startRect.width / 2}px`;
+        sparkle.style.top = `${startRect.top + startRect.height / 2}px`;
+        sparkle.style.transform = 'translate(-50%, -50%) scale(1)';
+        document.body.appendChild(sparkle);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            sparkle.style.left = `${endRect.left + endRect.width / 2}px`;
+            sparkle.style.top = `${endRect.top + endRect.height / 2}px`;
+            sparkle.style.transform = 'translate(-50%, -50%) scale(0.35)';
+            sparkle.style.opacity = '0.2';
+          });
+        });
+
+        setTimeout(() => {
+          sparkle.remove();
+          headerFittingCount.classList.remove('counter-pulse');
+          void headerFittingCount.offsetWidth;
+          headerFittingCount.classList.add('counter-pulse');
+        }, 720);
+      }
+
+      // =====================================================================
+      // 4. ЛОГИКА «ИЗБРАННОЕ ДЛЯ ПРИМЕРКИ» И DRAWER
+      // =====================================================================
+      function toggleDressInFitting(dressId, triggerButton) {
+        const dress = DRESSES.find((d) => d.id === dressId);
+        if (!dress) return;
+
+        const exists = fittingIds.includes(dressId);
+        if (exists) {
+          fittingIds = fittingIds.filter((id) => id !== dressId);
+          showToast(`Платье ${dress.name} убрано из примерки`);
+        } else {
+          fittingIds.push(dressId);
+          if (triggerButton) flySparkleToHeader(triggerButton);
+          showToast(`Платье ${dress.name} добавлено к примерке`);
+        }
+
+        updateFittingUI();
+        renderCatalog(false);
+        if (quizState.step === 4) renderQuiz();
+      }
+
+      function pluralDresses(n) {
+        if (n === 1) return '1 платье';
+        if (n >= 2 && n <= 4) return `${n} платья`;
+        return `${n} платьев`;
+      }
+
+      function updateFittingUI() {
+        headerFittingCount.textContent = String(fittingIds.length);
+        drawerCountLabel.textContent = pluralDresses(fittingIds.length);
+
+        if (fittingIds.length === 0) {
+          fittingList.innerHTML = `
+            <div class="p-6 text-center bg-silk/50 border border-dashed border-dustyrose/70">
+              <p class="font-serif italic text-lg text-espresso">Список примерки пока пуст</p>
+              <p class="text-xs text-taupe mt-1.5 font-light">
+                Нажмите на сердечко у понравившихся платьев в коллекции или пройдите гид по силуэту.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        fittingList.innerHTML = fittingIds
+          .map((id) => {
+            const d = DRESSES.find((item) => item.id === id);
+            if (!d) return '';
+            return `
+              <div class="flex items-center gap-3.5 p-3 bg-white border border-dustyrose/50">
+                <img
+                  src="${d.image}"
+                  alt="${d.name}"
+                  onerror="this.src='https://placehold.co/120x150/F4ECE4/6E6353?text=${d.name}'"
+                  class="w-14 h-18 object-cover border border-alabaster shrink-0"
+                  style="height: 72px;"
+                />
+                <div class="flex-1 min-w-0">
+                  <p class="font-serif text-lg text-espresso leading-none">${d.name}</p>
+                  <p class="text-[10px] uppercase tracking-[0.14em] text-sagegray mt-1">${d.categoryLabel}</p>
+                  <p class="text-xs text-taupe font-medium mt-1.5">${d.price}</p>
+                </div>
+                <button
+                  type="button"
+                  data-remove-id="${d.id}"
+                  aria-label="Удалить ${d.name}"
+                  class="remove-fitting-btn w-8 h-8 rounded-full border border-dustyrose/60 hover:bg-taupe hover:text-pearl text-sagegray flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        fittingList.querySelectorAll('.remove-fitting-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            toggleDressInFitting(btn.dataset.removeId, null);
+          });
+        });
+      }
+
+      function openDrawer() {
+        fittingBackdrop.classList.add('is-open');
+        fittingDrawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        fittingBackdrop.classList.remove('is-open');
+        fittingDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openFittingBtn.addEventListener('click', openDrawer);
+      closeFittingBtn.addEventListener('click', closeDrawer);
+      fittingBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('heroBookBtn').addEventListener('click', openDrawer);
+      document.getElementById('footerBookBtn').addEventListener('click', openDrawer);
+
+      // =====================================================================
+      // 5. РЕНДЕР КАТАЛОГА И ФИЛЬТРЫ С КРОСС-ФЕЙДОМ
+      // =====================================================================
+      function renderCatalog(animateFade = false) {
+        const filtered =
+          currentFilter === 'all'
+            ? DRESSES
+            : DRESSES.filter((d) => d.category === currentFilter);
+
+        const draw = () => {
+          dressGrid.innerHTML = filtered
+            .map((dress) => {
+              const isSaved = fittingIds.includes(dress.id);
+              return `
+                <article class="group flex flex-col bg-pearl border border-dustyrose/50 p-4 transition-all duration-500 hover:border-taupe/70 hover:shadow-[0_22px_44px_-22px_rgba(46,46,46,0.16)]">
+                  <div class="img-reveal-wrap is-visible aspect-[3/4] mb-5 relative">
+                    <img
+                      src="${dress.image}"
+                      alt="Свадебное платье ${dress.name}"
+                      onerror="this.src='https://placehold.co/600x800/F4ECE4/6E6353?text=${dress.name}'"
+                      class="w-full h-full object-cover"
+                    />
+                    <span class="absolute top-3 left-3 z-10 px-3 py-1 bg-pearl/90 backdrop-blur-xs border border-dustyrose/50 text-[9px] uppercase tracking-[0.18em] text-taupe">
+                      ${dress.categoryLabel}
+                    </span>
+                    <button
+                      type="button"
+                      data-dress-id="${dress.id}"
+                      aria-label="${isSaved ? 'Убрать из примерки' : 'Добавить к примерке'}"
+                      class="dress-heart-btn absolute top-3 right-3 z-10 w-10 h-10 rounded-full border ${
+                        isSaved
+                          ? 'bg-taupe border-taupe text-pearl'
+                          : 'bg-pearl/90 border-dustyrose/70 text-espresso hover:bg-taupe hover:border-taupe hover:text-pearl'
+                      } flex items-center justify-center transition-all duration-300 cursor-pointer"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.3">
+                        <path d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.4 6.2 4.5 8.7 4.5C10.3 4.5 11.4 5.4 12 6.5C12.6 5.4 13.7 4.5 15.3 4.5C17.8 4.5 20 6.4 20 9.2C20 15.2 12 20.5 12 20.5Z" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-between px-1">
+                    <div>
+                      <div class="flex items-baseline justify-between gap-2">
+                        <h3 class="font-serif text-2xl text-espresso group-hover:text-taupe transition-colors">
+                          ${dress.name}
+                        </h3>
+                        <span class="text-xs font-medium text-taupe tracking-wide shrink-0">${dress.price}</span>
+                      </div>
+                      <p class="text-xs text-sagegray mt-2 leading-relaxed font-light">
+                        ${dress.subtitle}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      data-dress-id="${dress.id}"
+                      class="dress-heart-btn mt-5 w-full py-3 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer ${
+                        isSaved
+                          ? 'bg-taupe text-pearl border border-taupe'
+                          : 'btn-coquette-soft'
+                      }"
+                    >
+                      ${isSaved ? '✓ В списке примерки' : 'Добавить к примерке'}
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          dressGrid.querySelectorAll('.dress-heart-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              toggleDressInFitting(btn.dataset.dressId, e.currentTarget);
+            });
+          });
+        };
+
+        if (animateFade) {
+          dressGrid.classList.add('is-fading');
+          setTimeout(() => {
+            draw();
+            dressGrid.classList.remove('is-fading');
+          }, 220);
+        } else {
+          draw();
+        }
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-taupe', 'text-pearl', 'border-taupe');
+            b.classList.add('bg-transparent', 'text-espresso', 'border-dustyrose/70');
+          });
+          btn.classList.add('active', 'bg-taupe', 'text-pearl', 'border-taupe');
+          btn.classList.remove('bg-transparent', 'text-espresso', 'border-dustyrose/70');
+          renderCatalog(true);
+        });
+      });
+
+      // =====================================================================
+      // 6. ИНТЕРАКТИВНЫЙ ГИД «НАЙДИТЕ СВОЙ СИЛУЭТ» (3 ШАГА -> 2 ПЛАТЬЯ)
+      // =====================================================================
+      const quizContainer = document.getElementById('quizContainer');
+
+      function updateQuizProgress() {
+        for (let i = 1; i <= 4; i++) {
+          const badge = document.getElementById(`quizStepBadge${i}`);
+          const circle = badge.querySelector('span:first-child');
+          if (i < quizState.step) {
+            badge.className = 'flex items-center gap-2 text-taupe transition-colors';
+            circle.className = 'w-6 h-6 rounded-full border border-taupe bg-silk text-taupe flex items-center justify-center text-[10px]';
+          } else if (i === quizState.step) {
+            badge.className = 'flex items-center gap-2 text-espresso font-medium transition-colors';
+            circle.className = 'w-6 h-6 rounded-full border border-taupe bg-taupe text-pearl flex items-center justify-center text-[10px]';
+          } else {
+            badge.className = 'flex items-center gap-2 text-sagegray transition-colors';
+            circle.className = 'w-6 h-6 rounded-full border border-dustyrose flex items-center justify-center text-[10px]';
+          }
+        }
+      }
+
+      function getRecommendedDresses() {
+        const scored = DRESSES.map((d) => {
+          let score = 0;
+          if (d.silhouette === quizState.silhouette) score += 3;
+          if (d.material === quizState.material) score += 2;
+          if (d.atmosphere.includes(quizState.atmosphere)) score += 1.5;
+          return { dress: d, score };
+        }).sort((a, b) => b.score - a.score);
+
+        return scored.slice(0, 2).map((item) => item.dress);
+      }
+
+      function renderQuiz(withFade = false) {
+        const buildHTML = () => {
+          updateQuizProgress();
+
+          if (quizState.step <= 3) {
+            const stepData = QUIZ_STEPS[quizState.step];
+            const colsClass = stepData.options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
+            quizContainer.innerHTML = `
+              <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h3 class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+                    ${stepData.title}
+                  </h3>
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-sagegray">
+                    Шаг ${quizState.step} из 3
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 ${colsClass} gap-4">
+                  ${stepData.options
+                    .map(
+                      (opt) => `
+                    <button
+                      type="button"
+                      data-quiz-val="${opt.value}"
+                      class="quiz-opt-btn group text-left p-5 bg-silk/45 hover:bg-taupe border border-dustyrose/65 hover:border-taupe transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[132px]"
+                    >
+                      <span class="font-serif italic text-2xl text-espresso group-hover:text-pearl transition-colors">
+                        ${opt.label}
+                      </span>
+                      <span class="text-xs text-taupe group-hover:text-pearl/85 mt-3 leading-relaxed font-light transition-colors">
+                        ${opt.desc}
+                      </span>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                ${
+                  quizState.step > 1
+                    ? `<button type="button" id="quizBackBtn" class="nav-link-editorial text-[11px] uppercase tracking-[0.18em] text-sagegray hover:text-espresso cursor-pointer">← Вернуться к предыдущему шагу</button>`
+                    : ''
+                }
+              </div>
+            `;
+
+            quizContainer.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                quizState[stepData.key] = btn.dataset.quizVal;
+                quizState.step += 1;
+                renderQuiz(true);
+              });
+            });
+
+            const backBtn = document.getElementById('quizBackBtn');
+            if (backBtn) {
+              backBtn.addEventListener('click', () => {
+                quizState.step -= 1;
+                renderQuiz(true);
+              });
+            }
+          } else {
+            // Экран результата: 2 идеально подобранных платья
+            const recs = getRecommendedDresses();
+            quizContainer.innerHTML = `
+              <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <span class="font-script text-2xl text-taupe block">Ваша подборка готова</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-espresso">
+                      Два платья, созданных для вашего образа
+                    </h3>
+                  </div>
+                  <button type="button" id="quizResetBtn" class="nav-link-editorial text-[11px] uppercase tracking-[0.18em] text-sagegray hover:text-espresso self-start sm:self-auto cursor-pointer">
+                    Пройти тест заново
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  ${recs
+                    .map((d) => {
+                      const saved = fittingIds.includes(d.id);
+                      return `
+                      <div class="flex flex-col sm:flex-row gap-5 p-4 bg-silk/45 border border-dustyrose/60 items-center">
+                        <img
+                          src="${d.image}"
+                          alt="${d.name}"
+                          onerror="this.src='https://placehold.co/240x320/F4ECE4/6E6353?text=${d.name}'"
+                          class="w-full sm:w-32 h-52 sm:h-44 object-cover border border-alabaster shrink-0"
+                        />
+                        <div class="flex-1 space-y-2 text-center sm:text-left">
+                          <span class="text-[9px] uppercase tracking-[0.2em] text-sagegray">${d.categoryLabel}</span>
+                          <h4 class="font-serif text-2xl text-espresso leading-none">${d.name}</h4>
+                          <p class="text-xs text-taupe font-light leading-relaxed">${d.subtitle}</p>
+                          <p class="text-xs font-medium text-espresso pt-1">${d.price}</p>
+                          <button
+                            type="button"
+                            data-rec-id="${d.id}"
+                            class="quiz-add-btn mt-2 px-5 py-2.5 rounded-full text-[10px] uppercase tracking-[0.18em] transition-all cursor-pointer ${
+                              saved ? 'bg-taupe text-pearl border border-taupe' : 'btn-coquette-primary'
+                            }"
+                          >
+                            ${saved ? '✓ Добавлено к примерке' : 'Добавить к примерке'}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+
+            document.getElementById('quizResetBtn').addEventListener('click', () => {
+              quizState.step = 1;
+              quizState.silhouette = null;
+              quizState.atmosphere = null;
+              quizState.material = null;
+              renderQuiz(true);
+            });
+
+            quizContainer.querySelectorAll('.quiz-add-btn').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                toggleDressInFitting(btn.dataset.recId, e.currentTarget);
+              });
+            });
+          }
+        };
+
+        if (withFade) {
+          quizContainer.classList.add('is-fading');
+          setTimeout(() => {
+            buildHTML();
+            quizContainer.classList.remove('is-fading');
+          }, 210);
+        } else {
+          buildHTML();
+        }
+      }
+
+      // =====================================================================
+      // 7. ФОРМА ЗАПИСИ ЧЕРЕЗ TELEGRAM (БЕЗ ALERT)
+      // =====================================================================
+      const fittingForm = document.getElementById('fittingForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const telegramReadyBox = document.getElementById('telegramReadyBox');
+      const telegramPreviewText = document.getElementById('telegramPreviewText');
+      const telegramDirectLink = document.getElementById('telegramDirectLink');
+      const copyMessageBtn = document.getElementById('copyMessageBtn');
+
+      // Минимальная дата — сегодня
+      const dateInput = document.getElementById('fittingDate');
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      fittingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('brideName').value.trim();
+        const date = dateInput.value;
+        const phone = document.getElementById('bridePhone').value.trim();
+
+        if (!name || !date || !phone) {
+          formFeedback.textContent = 'Пожалуйста, заполните имя, желаемую дату и номер телефона.';
+          formFeedback.classList.remove('hidden');
+          return;
+        }
+        formFeedback.classList.add('hidden');
+
+        const selectedNames = fittingIds
+          .map((id) => {
+            const d = DRESSES.find((item) => item.id === id);
+            return d ? `— ${d.name} (${d.price})` : null;
+          })
+          .filter(Boolean);
+
+        const dressesText =
+          selectedNames.length > 0
+            ? `Выбранные платья:\n${selectedNames.join('\n')}`
+            : 'Выбранные платья: нужна помощь стилиста в салоне';
+
+        const message = [
+          'Здравствуйте, салон LovelyLook (Amora Bridal)!',
+          'Хочу записаться на закрытую примерку:',
+          `Имя: ${name}`,
+          `Желаемая дата: ${date}`,
+          `Телефон: ${phone}`,
+          '',
+          dressesText,
+        ].join('\n');
+
+        const tgUrl = `https://t.me/share/url?url=${encodeURIComponent('https://lovelylook.salon')}&text=${encodeURIComponent(message)}`;
+
+        telegramPreviewText.textContent = message;
+        telegramDirectLink.href = tgUrl;
+        telegramReadyBox.classList.remove('hidden');
+        showToast('Сообщение для Telegram сформировано');
+      });
+
+      copyMessageBtn.addEventListener('click', () => {
+        const text = telegramPreviewText.textContent;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Текст заявки скопирован');
+        } catch (_) {
+          showToast('Выделите текст для копирования');
+        }
+        temp.remove();
+      });
+
+      // =====================================================================
+      // 8. МОБИЛЬНОЕ МЕНЮ
+      // =====================================================================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+      const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+      const mobileNavPanel = document.getElementById('mobileNavPanel');
+
+      function openMobileNav() {
+        mobileNavBackdrop.classList.add('is-open');
+        mobileNavPanel.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileNav() {
+        mobileNavBackdrop.classList.remove('is-open');
+        mobileNavPanel.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      mobileMenuBtn.addEventListener('click', openMobileNav);
+      closeMobileMenuBtn.addEventListener('click', closeMobileNav);
+      mobileNavBackdrop.addEventListener('click', closeMobileNav);
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileNav);
+      });
+      document.getElementById('mobileOpenFittingBtn').addEventListener('click', () => {
+        closeMobileNav();
+        setTimeout(openDrawer, 250);
+      });
+
+      // =====================================================================
+      // 9. SCROLL REVEAL + IMAGE REVEAL + ЛЕГКИЙ ПАРАЛЛАКС ЛЕНТ
+      // =====================================================================
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      const ribbons = document.querySelectorAll('.parallax-ribbon');
+      window.addEventListener(
+        'scroll',
+        () => {
+          const scrollY = window.scrollY;
+          ribbons.forEach((el) => {
+            const speed = parseFloat(el.dataset.speed || '0.05');
+            el.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+          });
+        },
+        { passive: true }
+      );
+
+      // =====================================================================
+      // 10. ДЕЛИКАТНЫЙ КУРСОР-ЖЕМЧУЖИНА С МЯГКИМ ШЛЕЙФОМ
+      // =====================================================================
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && cursorDot && cursorRing) {
+        let mouseX = -100;
+        let mouseY = -100;
+        let ringX = -100;
+        let ringY = -100;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = `${mouseX}px`;
+          cursorDot.style.top = `${mouseY}px`;
+        });
+
+        const animateCursor = () => {
+          ringX += (mouseX - ringX) * 0.14;
+          ringY += (mouseY - ringY) * 0.14;
+          cursorRing.style.left = `${ringX}px`;
+          cursorRing.style.top = `${ringY}px`;
+          requestAnimationFrame(animateCursor);
+        };
+        animateCursor();
+
+        document.addEventListener('mouseover', (e) => {
+          if (e.target.closest('a, button, input, select, textarea')) {
+            document.body.classList.add('cursor-hover');
+          }
+        });
+        document.addEventListener('mouseout', (e) => {
+          if (e.target.closest('a, button, input, select, textarea')) {
+            document.body.classList.remove('cursor-hover');
+          }
+        });
+      }
+
+      // Инициализация
+      renderCatalog(false);
+      renderQuiz(false);
+      updateFittingUI();
+    })();
+  </script>
+</body>
+</html>
